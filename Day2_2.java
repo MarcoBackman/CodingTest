@@ -9,7 +9,7 @@ public class Day2_2 {
     private static HashMap<Character, Character> vowels = new HashMap<>();
 
     //return invalid if actual vowel exceeds given number of occurance
-    public static String returnVowel(String str, int occurance) {
+    public static String returnVowel(String str, int n) {
         //Setup vowels
         vowels.put('a', 'a');
         vowels.put('e', 'e');
@@ -29,12 +29,12 @@ public class Day2_2 {
                 acutalOccurance++;
             }
 
-            if (acutalOccurance == occurance) {
+            if (acutalOccurance == n) {
                 break;
             }
         }
 
-        if (occurance == occuredVowels.length()) {
+        if (n == occuredVowels.length()) {
             return occuredVowels;
         } else {
             return "invalid";
