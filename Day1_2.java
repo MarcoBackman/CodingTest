@@ -1,7 +1,5 @@
 import java.io.*;
 import java.util.*;
-import java.text.*;
-import java.math.*;
 import java.util.regex.*;
 
 public class Day1_2 {
@@ -11,19 +9,23 @@ public class Day1_2 {
     /*
      * Write the regular expression in the blank space below
      */
-    final static String regularExpression = "^[A-Za-z]$|^([a-z])[a-z]*\1$|^([A-Z])[A-Z]*\1$";
+    final static String regex = "^.$|(^.).*\\1$";
+    final static Pattern pattern = Pattern.compile(regex, Pattern.MULTILINE);
     
     public static void main(String[] args) throws IOException {
         int query = Integer.parseInt(scan.nextLine());
         String[] result = new String[query];
         Arrays.fill(result, "False");
-        
+        String someString = "";
         for (int i = 0; i < query; i++) {
-            String someString = scan.nextLine();
-            
-            if (someString.matches(regularExpression)) {
-                System.out.println(regularExpression);
-            }
+            someString += scan.nextLine();
+        }
+
+
+        final Matcher matcher = pattern.matcher(someString);
+
+        while (matcher.find()) {
+            System.out.println("Full match: " + matcher.group(0));
         }
     }
 }
