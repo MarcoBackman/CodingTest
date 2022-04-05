@@ -21,11 +21,6 @@ public class Day1_2 {
             someString += scan.nextLine();
         }
 
-
-        final Matcher matcher = pattern.matcher(someString);
-
-        while (matcher.find()) {
-            System.out.println("Full match: " + matcher.group(0));
-        }
+        System.out.println(someString.matches(regex));
     }
 }
