@@ -46,7 +46,6 @@ public class Day4_2 {
 	public static boolean ascending(String str) {
         if (!isDivisible(str.length())) {
             if (selfConsecutive(str)) {
-                System.out.println("Selve consecutive");
                 return true;
             }
             return false;
@@ -58,14 +57,11 @@ public class Day4_2 {
 		boolean consecutive = false;
 		for (Map.Entry<Integer, Integer> set : gcdMap.entrySet()) {
 			int axis = set.getKey();
-            System.out.println(set.getValue());
 			for (int i = 0; i < (str.length()/axis) - 1; i++) {
                
 				String currentNumber = str.substring(i * axis, i * axis + axis );
 				String nextNumber = str.substring((i+1) * axis, ((i+1) * axis) + (axis));
 
-                System.out.println("\t"+currentNumber);
-                System.out.println("\t"+nextNumber);
 				if (Integer.parseInt(currentNumber) + 1 != Integer.parseInt(nextNumber)) {
 					consecutive = false;
 					break;
@@ -74,7 +70,6 @@ public class Day4_2 {
 				}
 			}
             if (consecutive) {
-                System.out.println("Is consecutive");
                 return true;
             }
 		}
