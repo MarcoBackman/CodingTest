@@ -1,17 +1,93 @@
-# Post-Order Parent in a Full Binary Tree
+# 후위 순회 번호로 부모 찾기 (Post-Order Parent in a Full Binary Tree)
 
-- Type: `trees`
-- Source: Google interview question, as the earlier folder name `google/` says
-- Origin: `FullBTreeCodingTest/` and its copy `google/FullBTreeCodingTest/`
+- 유형: `trees`
+- 출처: Google 인터뷰 문제 (예전 폴더 이름 `google/`에서 유래)
+- 원본: `FullBTreeCodingTest/` 및 그 사본 `google/FullBTreeCodingTest/`
 
-A full binary tree of the given `height` has its nodes numbered 1, 2, 3, ... in post-order. For each number in `indexes`, return the number of its parent node. Return -1 for the root and for a number that is not in the tree.
+## 문제 설명
 
-## Signature
+높이가 `height`인 **포화 이진 트리**가 있습니다. 이 트리의 노드에 **후위 순회** 순서로 1, 2, 3, ... 번호를 붙입니다.
+
+`indexes`에 담긴 번호마다 **그 노드의 부모 노드 번호**를 구해, 같은 순서로 리스트에 담아 return 하도록 `solution` 함수를 완성하세요.
+
+- 루트 노드는 부모가 없으므로 -1입니다.
+- 트리에 없는 번호(1보다 작거나 2^height − 1보다 큰 번호)도 -1입니다.
+
+### 포화 이진 트리
+
+모든 층이 빈자리 없이 꽉 찬 이진 트리입니다. `height`는 층의 개수이며, 노드 수는 **2^height − 1**개입니다.
+
+| height | 노드 수 |
+|---|---|
+| 1 | 1 |
+| 2 | 3 |
+| 3 | 7 |
+| 4 | 15 |
+| 5 | 31 |
+
+### 후위 순회 번호
+
+후위 순회는 **왼쪽 서브트리 → 오른쪽 서브트리 → 자기 자신** 순서로 노드를 방문합니다. 방문한 순서대로 1부터 번호를 붙이면, height = 3인 트리는 다음과 같습니다.
+
+```
+          7
+        /   \
+       3     6
+      / \   / \
+     1   2 4   5
+```
+
+1, 2(왼쪽 아래 잎) → 3(그 부모) → 4, 5(오른쪽 아래 잎) → 6(그 부모) → 7(루트) 순서입니다.
+
+이 방식으로 번호를 붙이면 다음 성질이 있습니다.
+
+- 루트의 번호는 항상 가장 큰 수인 2^height − 1입니다.
+- 왼쪽 서브트리는 1부터 시작하는 높이 height − 1 트리와 번호가 똑같습니다.
+- 오른쪽 서브트리는 같은 높이 height − 1 트리의 번호에 왼쪽 서브트리의 노드 수만큼 더한 것입니다.
+
+height = 4인 트리는 다음과 같습니다.
+
+```
+                 15
+            /          \
+           7            14
+         /   \        /    \
+        3     6     10      13
+       / \   / \   /  \    /  \
+      1   2 4   5 8    9  11  12
+```
+
+왼쪽 서브트리(1~7)는 height 3 트리 그대로이고, 오른쪽 서브트리(8~14)는 height 3 트리의 번호에 7을 더한 것입니다.
+
+## 함수
 
 ```java
 static int[] solution(int height, int[] indexes)
 ```
 
 ```python
-def solution(height, indexes)
+def solution(height: int, indexes: List[int]) -> List[int]
 ```
+
+- `height`: 트리의 높이(층의 개수)인 정수입니다. 리스트가 아닙니다.
+- `indexes`: 부모를 찾을 노드 번호들의 리스트입니다.
+- return: `indexes[i]`의 부모 번호를 i번째 원소로 하는 리스트입니다. `indexes`와 길이가 같습니다.
+
+## 입출력 예
+
+| height | indexes | return |
+|---|---|---|
+| `3` | `[1, 4, 7]` | `[3, 6, -1]` |
+| `4` | `[1, 2, 3]` | `[3, 3, 7]` |
+| `3` | `[7, 3, 5, 1]` | `[-1, 7, 6, 3]` |
+| `5` | `[19, 14, 28]` | `[21, 15, 29]` |
+
+## 입출력 예 설명
+
+1. 위의 height 3 그림에서 1의 부모는 3, 4의 부모는 6입니다. 7은 루트라서 -1입니다.
+2. 위의 height 4 그림에서 1과 2의 부모는 3이고, 3의 부모는 7입니다.
+3. height 3 그림에서 7은 루트라서 -1, 3의 부모는 7, 5의 부모는 6, 1의 부모는 3입니다.
+4. height 5인 트리는 노드가 31개이고 루트는 31입니다. 왼쪽 서브트리는 1~15(루트 15), 오른쪽 서브트리는 16~30(루트 30)입니다. 오른쪽 서브트리는 height 4 트리의 번호에 15를 더한 것입니다.
+   - 19는 오른쪽 서브트리에 있습니다. 15를 빼면 4이고, height 4 트리에서 4의 부모는 6입니다. 다시 15를 더하면 **21**입니다.
+   - 14는 왼쪽 서브트리(height 4 트리 그대로)에 있고, 그 부모는 왼쪽 서브트리의 루트인 **15**입니다.
+   - 28은 15를 빼면 13이고, height 4 트리에서 13의 부모는 14입니다. 15를 더하면 **29**입니다.

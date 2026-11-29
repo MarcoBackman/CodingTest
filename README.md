@@ -103,6 +103,8 @@ For example `{"$join": {"$repeat": ["ab", 3]}}` is `"ababab"`.
 | Set | Level | Language | Problems |
 |---|---|---|---|
 | [Level 1 essential algorithms](sets/level1_essential_algorithms.md) | 1 | Python | 10 |
+| [Binary search, arrays and sliding window](sets/practice_binary_search_arrays_sliding_window.md) | 1–3 | Python | 9 |
+| [Parent by traversal number in a full binary tree](sets/practice_tree_traversal_parent.md) | 2 | Python | 2 |
 
 ## Practice exams
 

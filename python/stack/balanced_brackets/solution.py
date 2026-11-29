@@ -1,6 +1,22 @@
 def solution(text: str) -> bool:
-    # TODO: 여기에 풀이를 작성하세요.
-    pass
+    stack = []
+    for letter in text:
+        if letter == '(':
+            stack.append(1)
+        elif letter == '[':
+            stack.append(2)
+        elif letter == '{':
+            stack.append(3)
+        elif letter == ")":
+            if not stack or stack.pop() != 1:
+                return False
+        elif letter == "]":
+            if not stack or stack.pop() != 2:
+                return False
+        elif letter == "}":
+            if not stack or stack.pop() != 3:
+                return False
+    return len(stack) == 0
 
 
 if __name__ == "__main__":  # Runs the judge against problems/stack/balanced_brackets. Nothing to edit here.
