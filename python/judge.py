@@ -5,7 +5,8 @@ The cases of python/<type>/<problem>/solution.py are read from problems/<type>/<
 
     visible.input.jsonl   line N = the arguments of visible case N, as a JSON array
     visible.output.jsonl  line N = the expected return value of visible case N, as JSON
-    hidden.input.jsonl    same format; a failing hidden case shows only its number and verdict
+    hidden.input.jsonl    same format; a failing hidden case shows its number, its verdict and the line
+                          of a runtime error, never its input
     hidden.output.jsonl
 
 A large value may be written in a compact form, anywhere inside a line:
@@ -43,7 +44,7 @@ def run(solution):
         outputs = _lines(problem / f"{kind}.output.jsonl")
         if len(inputs) != len(outputs):
             sys.exit(f"Judge error: {kind} cases of {problem}: {len(inputs)} input lines but {len(outputs)} output lines")
-        hidden_failures = []
+        hidden_failures = {}  # (verdict, lines the error came from) -> (trace of the first such case, case numbers)
         for number, (input_line, output_line) in enumerate(zip(inputs, outputs), 1):
             expected = _expand(json.loads(output_line))
             verdict, actual, trace = _call(solution, _expand(json.loads(input_line)), quiet=kind == "hidden")
@@ -53,7 +54,7 @@ def run(solution):
             passed += verdict is None
             if kind == "hidden":
                 if verdict:
-                    hidden_failures.append(f"    #{number} {verdict}")
+                    hidden_failures.setdefault((verdict, *trace[1:]), (trace, []))[1].append(number)
                 continue
             print(f"[Visible {number}] " + ("PASS" if verdict is None else f"FAIL  {verdict}"))
             if verdict:
@@ -64,9 +65,12 @@ def run(solution):
                 for line in trace:
                     print(line)
         if kind == "hidden" and inputs:
-            print(f"[Hidden]    {len(inputs) - len(hidden_failures)}/{len(inputs)} passed")
-            for line in hidden_failures:
-                print(line)
+            failed = sum(len(numbers) for _, numbers in hidden_failures.values())
+            print(f"[Hidden]    {len(inputs) - failed}/{len(inputs)} passed")
+            for (verdict, *_), (trace, numbers) in hidden_failures.items():
+                print(f"    {verdict}: " + " ".join(f"#{number}" for number in numbers))
+                for line in trace:
+                    print("    " + line)
     if total == 0:
         sys.exit(f"Judge error: no cases in {problem}")
     print(f"Result: {'PASS' if passed == total else 'FAIL'} ({passed}/{total} passed)")
@@ -117,8 +121,11 @@ def _call(solution, arguments, quiet):
         return "Time Limit Exceeded", None, []
     except Exception as error:
         frames = traceback.extract_tb(error.__traceback__)[1:]  # frame 0 is this function
-        trace = [f"    error:    {type(error).__name__}: {error}"]
-        trace += [f"        at {frame.name} ({Path(frame.filename).name}:{frame.lineno})" for frame in frames[-5:]]
+        message = f"{type(error).__name__}: {error}"
+        if len(message) > 200:  # an error message can hold a whole input
+            message = message[:200] + "..."
+        trace = [f"    error:    {message}"]
+        trace += [f"        at {frame.name} ({Path(frame.filename).name}:{frame.lineno}): {frame.line}" for frame in frames[-5:]]
         return f"Runtime Error ({type(error).__name__})", None, trace
     finally:
         timer.cancel()

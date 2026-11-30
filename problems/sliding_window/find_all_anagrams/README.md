@@ -1,13 +1,59 @@
-# Find All Anagrams in a String
+# 애너그램이 시작하는 위치 찾기
 
-- Type: `sliding_window`
-- Source: https://leetcode.com/problems/find-all-anagrams-in-a-string/
-- Origin: `Day5_3.java`, which held only an empty class
+- 유형: `sliding_window`, 슬라이딩 윈도우
+- 난이도: Level 2 (LeetCode Medium 가운데 쉬운 문제에 해당)
+- 언어: Python, Java
+- 권장 풀이 시간: 30분
+- 시간 제한: 케이스당 Python 6초, Java 2초
+- 채점: 공개 테스트 케이스 3개, 숨김 테스트 케이스 64개
+- 출처: [LeetCode 438. Find All Anagrams in a String](https://leetcode.com/problems/find-all-anagrams-in-a-string/)을 본떠 새로 쓴 문제입니다.
+- 원본 파일: `Day5_3.java` (빈 클래스만 들어 있던 파일)
 
-Return every index of `s` at which a substring starts that is an anagram of `p`. List the indices in ascending order.
+## 문제 설명
 
-## Signature
+알파벳 소문자로만 이루어진 두 문자열 `s`와 `p`가 주어집니다.
+
+어떤 문자열의 글자를 하나도 빼거나 더하지 않고 순서만 바꿔서 만들 수 있는 문자열을 그 문자열의 애너그램이라고 합니다. 순서를 바꾸지 않은 원래 문자열도 애너그램입니다.
+
+- `"aab"`의 애너그램은 `"aab"`, `"aba"`, `"baa"` 세 가지입니다.
+- `"abb"`는 `a`와 `b`의 개수가 `"aab"`와 다르므로 `"aab"`의 애너그램이 아닙니다.
+
+`s`의 어떤 위치에서 시작해 `p`의 길이만큼 연속한 글자를 잘라 낸 부분 문자열이 `p`의 애너그램이면, 그 시작 위치를 답에 넣습니다. 위치는 0부터 셉니다.
+
+답에 넣을 시작 위치를 모두 찾아 오름차순으로 담은 리스트를 return 하도록 `solution` 함수를 완성하세요. 그런 위치가 하나도 없으면 빈 리스트를 return 합니다.
+
+## 함수
+
+Python
+
+```python
+def solution(s: str, p: str) -> List[int]
+```
+
+Java
 
 ```java
 static List<Integer> solution(String s, String p)
 ```
+
+## 제한 사항
+
+- `s`의 길이는 1 이상 200,000 이하입니다.
+- `p`의 길이는 1 이상 200,000 이하입니다.
+- `p`가 `s`보다 길 수 있습니다. 이때는 `p`의 길이만큼 잘라 낼 수 없으므로 답은 빈 리스트입니다.
+- `s`와 `p`는 알파벳 소문자 `a`부터 `z`까지로만 이루어져 있습니다.
+- 서로 겹치는 부분 문자열도 시작 위치가 다르면 각각 따로 따집니다.
+
+## 입출력 예
+
+| s | p | return |
+|---|---|---|
+| `"abcbacab"` | `"abc"` | `[0, 2, 3, 5]` |
+| `"aaaa"` | `"aa"` | `[0, 1, 2]` |
+| `"ab"` | `"abc"` | `[]` |
+
+## 입출력 예 설명
+
+1. 길이가 3인 부분 문자열은 위치 0부터 차례로 `abc`, `bcb`, `cba`, `bac`, `aca`, `cab`입니다. 이 가운데 `abc`, `cba`, `bac`, `cab`가 `"abc"`의 애너그램이므로, 시작 위치인 0, 2, 3, 5를 return 합니다.
+2. 길이가 2인 부분 문자열은 위치 0, 1, 2에서 모두 `aa`이고, 세 개 모두 `"aa"`의 애너그램입니다. 서로 겹치지만 시작 위치가 다르므로 세 위치를 모두 return 합니다.
+3. `p`의 길이는 3이고 `s`의 길이는 2입니다. 길이가 3인 부분 문자열을 잘라 낼 수 없으므로 빈 리스트를 return 합니다.

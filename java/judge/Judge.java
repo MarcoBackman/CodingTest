@@ -35,7 +35,8 @@ import java.util.concurrent.TimeoutException;
  *
  *   visible.input.jsonl   line N = the arguments of visible case N, as a JSON array
  *   visible.output.jsonl  line N = the expected return value of visible case N, as JSON
- *   hidden.input.jsonl    same format; a failing hidden case shows only its number and verdict
+ *   hidden.input.jsonl    same format; a failing hidden case shows its number, its verdict and the line
+ *                         of a runtime error, never its input
  *   hidden.output.jsonl
  *
  * A large value may be written in a compact form, anywhere inside a line:
@@ -55,6 +56,10 @@ public final class Judge {
     private static final PrintStream OUT = System.out;
 
     private record Result(String verdict, Object value, List<String> trace) {
+    }
+
+    /** Hidden cases that failed the same way: the trace of the first of them and the numbers of all of them. */
+    private record Failure(List<String> trace, List<String> numbers) {
     }
 
     private Judge() {
@@ -96,7 +101,8 @@ public final class Judge {
             if (hidden) {
                 System.setOut(new PrintStream(OutputStream.nullOutputStream())); // debug prints stay out of hidden cases
             }
-            List<String> hiddenFailures = new ArrayList<>();
+            // verdict followed by the lines the error came from -> the hidden cases that failed that way
+            Map<List<String>, Failure> hiddenFailures = new LinkedHashMap<>();
             for (int i = 0; i < inputs.size(); i++) {
                 Object expected = expand(Json.parse(outputs.get(i)));
                 Result result = call(method, inputs.get(i));
@@ -110,7 +116,11 @@ public final class Judge {
                 }
                 if (hidden) {
                     if (verdict != null) {
-                        hiddenFailures.add("    #" + (i + 1) + " " + verdict);
+                        List<String> trace = result.trace();
+                        List<String> way = new ArrayList<>(List.of(verdict));
+                        way.addAll(trace.subList(Math.min(1, trace.size()), trace.size())); // line 0 is the message
+                        hiddenFailures.computeIfAbsent(way, key -> new Failure(trace, new ArrayList<>()))
+                                .numbers().add("#" + (i + 1));
                     }
                     continue;
                 }
@@ -125,8 +135,12 @@ public final class Judge {
                 }
             }
             if (hidden && !inputs.isEmpty()) {
-                OUT.println("[Hidden]    " + (inputs.size() - hiddenFailures.size()) + "/" + inputs.size() + " passed");
-                hiddenFailures.forEach(OUT::println);
+                int failed = hiddenFailures.values().stream().mapToInt(failure -> failure.numbers().size()).sum();
+                OUT.println("[Hidden]    " + (inputs.size() - failed) + "/" + inputs.size() + " passed");
+                hiddenFailures.forEach((way, failure) -> {
+                    OUT.println("    " + way.get(0) + ": " + String.join(" ", failure.numbers()));
+                    failure.trace().forEach(line -> OUT.println("    " + line));
+                });
             }
         }
         if (total == 0) {
@@ -185,7 +199,11 @@ public final class Judge {
         } catch (ExecutionException e) {
             Throwable cause = e.getCause() instanceof InvocationTargetException ? e.getCause().getCause() : e.getCause();
             List<String> trace = new ArrayList<>();
-            trace.add("    error:    " + cause);
+            String message = String.valueOf(cause);
+            if (message.length() > 200) { // an error message can hold a whole input
+                message = message.substring(0, 200) + "...";
+            }
+            trace.add("    error:    " + message);
             for (StackTraceElement frame : cause.getStackTrace()) {
                 if (frame.getClassName().contains(".reflect.") || trace.size() > 5) {
                     break;

@@ -34,7 +34,7 @@
 python run.py python/hashing/pair_sum_count
 ```
 
-공개 테스트 케이스는 입력, 기대 출력, 실제 출력을 보여줍니다. 숨김 테스트 케이스는 번호와 판정(Wrong Answer, Runtime Error, Time Limit Exceeded)만 보여줍니다.
+공개 테스트 케이스는 입력, 기대 출력, 실제 출력을 보여 줍니다. 풀이가 `print`로 출력한 내용은 해당 `[Visible N]` 줄 바로 위에 나옵니다. 숨김 테스트 케이스는 실패한 테스트 케이스의 번호와 판정(Wrong Answer, Runtime Error, Time Limit Exceeded)을 보여 주고, Runtime Error이면 에러 메시지와 에러가 난 줄도 보여 줍니다. 숨김 테스트 케이스의 입력과 기대 출력은 보여 주지 않습니다.
 
 ## 풀이 규칙
 

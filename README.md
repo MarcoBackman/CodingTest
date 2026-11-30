@@ -27,7 +27,7 @@ run.py                                   Runs one attempt, or all of them
 
 A problem and its attempts share the same `<type>/<problem>` path, for example `problems/strings/extend_vowels/` and `java/strings/extend_vowels/Solution.java`. The judge finds the cases through that path, so an attempt contains no test code.
 
-The types in use are `arrays`, `binary_search`, `dp`, `graphs`, `greedy`, `hashing`, `prefix_sum`, `recursion`, `regex`, `simulation`, `sliding_window`, `sorting`, `stack`, `strings`, `trees` and `two_pointers`.
+The types in use are `arrays`, `binary_search`, `dp`, `graphs`, `greedy`, `hashing`, `prefix_sum`, `recursion`, `regex`, `simulation`, `sliding_window`, `sorting`, `stack`, `strings`, `trees` and `two_pointers`. Two more folders, `level2` and `level3`, are not named after a technique: they hold practice problems of that level whose statement does not say which technique to use.
 
 ## Solving a problem
 
@@ -51,15 +51,17 @@ The output looks like this:
     expected: 3
     actual:   2
 [Visible 3] PASS
-[Hidden]    60/63 passed
-    #12 Wrong Answer
-    #47 Runtime Error (IndexError)
-    #61 Time Limit Exceeded
-Result: FAIL (62/66 passed)
+[Hidden]    59/63 passed
+    Wrong Answer: #12
+    Runtime Error (IndexError): #47 #52
+        error:    IndexError: list index out of range
+            at solution (solution.py:7): total += numbers[index]
+    Time Limit Exceeded: #61
+Result: FAIL (61/66 passed)
 ```
 
-- A visible case shows its input, the expected value and your value. A runtime error also shows the line it came from.
-- A hidden case shows only its number and its verdict, as on a real coding test platform. What your code prints is discarded while hidden cases run.
+- A visible case shows its input, the expected value and your value. A runtime error also shows the error message and the line it came from. What your code prints while a visible case runs appears above the `[Visible N]` line of that case.
+- Hidden cases that failed the same way share one entry: the verdict and the case numbers. A runtime error adds the error message of the first such case and the line it came from. The Python judge also shows the text of that line; the Java judge shows the file name and the line number. The input and the expected value of a hidden case are never shown. What your code prints is discarded while hidden cases run.
 - The time limit is 2 seconds per case in Java and 6 seconds per case in Python.
 - The exit code is 0 only when every case passes.
 
@@ -105,6 +107,8 @@ For example `{"$join": {"$repeat": ["ab", 3]}}` is `"ababab"`.
 | [Level 1 essential algorithms](sets/level1_essential_algorithms.md) | 1 | Python | 10 |
 | [Binary search, arrays and sliding window](sets/practice_binary_search_arrays_sliding_window.md) | 1–3 | Python | 9 |
 | [Parent by traversal number in a full binary tree](sets/practice_tree_traversal_parent.md) | 2 | Python | 2 |
+| [Level 2 mixed problems, technique not named](sets/level2_mixed_problems.md) | 2 | Python | 5 |
+| [Level 3 mixed problems, technique not named](sets/level3_mixed_problems.md) | 3 | Python | 5 |
 
 ## Practice exams
 
@@ -122,6 +126,7 @@ Name the level. Everything else is optional.
 | Language | Java |
 | Topic | Chosen by the assistant to fit the level |
 | Number of problems | 1 |
+| Technique named or hidden | Named: the problem goes under the type folder of its technique |
 
 ### Levels
 
@@ -189,6 +194,7 @@ These rules are for the AI assistant. Read them before generating anything.
 
 - Reuse the layers. A problem needs only its folder under `problems/` and an attempt file under `java/` or `python/`. Never write test code for one problem and never copy the judge.
 - Put the problem under an existing type when one fits. Add a new type folder only when none does.
+- When the request asks to hide the technique, put the problem under `level<N>` instead and name its folder after its story. Name the technique nowhere: not in the statement, not in the attempt file, not in the set page.
 - Copy the package line and the `main` block of the attempt file from an existing attempt.
 - The attempt file contains one `solution` method. Its parameters and return value use the types listed in [Case files](#case-files). A problem that is naturally a class design, such as a cache, may ask for one class that `solution` drives.
 - The delivered `solution` body is empty apart from returning a placeholder value. It must not crash the judge.
