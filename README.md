@@ -27,7 +27,7 @@ run.py                                   Runs one attempt, or all of them
 
 A problem and its attempts share the same `<type>/<problem>` path, for example `problems/strings/extend_vowels/` and `java/strings/extend_vowels/Solution.java`. The judge finds the cases through that path, so an attempt contains no test code.
 
-The types in use are `arrays`, `binary_search`, `dp`, `graphs`, `greedy`, `hashing`, `prefix_sum`, `recursion`, `regex`, `simulation`, `sliding_window`, `sorting`, `stack`, `strings`, `trees` and `two_pointers`. Two more folders, `level2` and `level3`, are not named after a technique: they hold practice problems of that level whose statement does not say which technique to use.
+The types in use are `arrays`, `binary_search`, `dp`, `graphs`, `greedy`, `hashing`, `prefix_sum`, `recursion`, `regex`, `simulation`, `sliding_window`, `sorting`, `stack`, `strings`, `trees` and `two_pointers`. Two more folders, `level2` and `level3`, are not named after a technique: they hold practice problems of that level whose statement does not say which technique to use. The folder `mixed` is similar: it holds level 2 and 3 problems whose type is hidden, and its set page reveals the types in a collapsed section at the bottom.
 
 ## Solving a problem
 
@@ -109,6 +109,7 @@ For example `{"$join": {"$repeat": ["ab", 3]}}` is `"ababab"`.
 | [Parent by traversal number in a full binary tree](sets/practice_tree_traversal_parent.md) | 2 | Python | 2 |
 | [Level 2 mixed problems, technique not named](sets/level2_mixed_problems.md) | 2 | Python | 5 |
 | [Level 3 mixed problems, technique not named](sets/level3_mixed_problems.md) | 3 | Python | 5 |
+| [Level 2 and 3 mixed practice, types hidden](sets/practice_mixed_level2_3.md) | 2–3 | Python | 6 |
 
 ## Practice exams
 

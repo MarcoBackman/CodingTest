@@ -1,16 +1,81 @@
-# Sort by Field
+# 필드 기준으로 정렬하기
 
-- Type: `sorting`
-- Origin: `python/sort.py`
+- 유형: `sorting`, 정렬
+- 난이도: Level 1
+- 언어: Python
+- 권장 풀이 시간: 20분
+- 시간 제한: 케이스당 6초
+- 채점: 공개 테스트 케이스 3개, 숨김 테스트 케이스 56개
+- 출처: 정렬 연습 (`Obj` 객체를 필드별로 정렬하기)
+- 원본: `python/sort.py`
 
-Each object is `[name, time, value]`. Return the objects sorted by the field that `sort_type` names: `SORT_BY_NAME`, `SORT_BY_TIME` or `SORT_BY_VALUE`. The input list must stay unchanged.
+## 문제 설명
 
-## Signature
+객체 목록 `objects`와 정렬 기준 `sort_type`이 주어집니다. 각 객체는 `[name, time, value]` 세 값으로 된 리스트입니다.
+
+| 필드 | 위치 | 종류 |
+|---|---|---|
+| `name` | 0번 | 문자열 |
+| `time` | 1번 | 정수 |
+| `value` | 2번 | 정수 |
+
+`sort_type`이 가리키는 필드의 **오름차순**으로 객체들을 정렬한 리스트를 return 하도록 `solution` 함수를 완성하세요.
+
+| `sort_type` | 정렬 기준 |
+|---|---|
+| `"SORT_BY_NAME"` | `name` |
+| `"SORT_BY_TIME"` | `time` |
+| `"SORT_BY_VALUE"` | `value` |
+
+- `name`은 문자 코드(ASCII) 기준 사전 순으로 비교합니다. 숫자 < 대문자 < 소문자 순이므로 `"B"`가 `"a"`보다 앞이고, 앞부분이 같으면 짧은 쪽이 앞이므로 `"A"`가 `"Ab"`보다 앞입니다. `"Item10"`은 `"Item2"`보다 앞입니다(숫자가 아니라 문자로 비교합니다).
+- **기준 필드 값이 같은 객체끼리는 입력에서의 순서를 그대로 유지합니다** (안정 정렬). 다른 필드는 순서에 영향을 주지 않습니다.
+- 각 객체는 `[name, time, value]` 그대로 return 합니다. `objects`가 비어 있으면 빈 리스트를 return 합니다.
+- 원래 문제는 입력 리스트를 바꾸지 않고 정렬된 새 리스트를 만드는 것이 조건이었습니다. 채점에는 영향이 없지만 그렇게 작성해 보세요.
+
+### 같은 값이 있을 때
+
+`objects = [["Kim", 30, 7], ["Lee", 10, 7], ["Kim", 20, 3]]`을 `"SORT_BY_NAME"`으로 정렬하면 `"Kim"`인 두 객체는 입력 순서대로 `["Kim", 30, 7]`, `["Kim", 20, 3]` 순서로 남습니다. `time`이 더 작은 `["Kim", 20, 3]`이 앞으로 오지 않습니다.
+
+```
+입력:  ["Kim", 30, 7]  ["Lee", 10, 7]  ["Kim", 20, 3]
+정렬:  ["Kim", 30, 7]  ["Kim", 20, 3]  ["Lee", 10, 7]
+```
+
+## 함수
 
 ```python
 def solution(objects: List[list], sort_type: str) -> List[list]
 ```
 
-## Notes
+- return: 정렬된 `[name, time, value]` 리스트들의 리스트입니다. `objects`와 길이가 같습니다.
 
-The original built its objects with `datetime.now()` plus an offset in seconds. In the cases, `time` is that offset, so the result is the same on every run. `solution` turns each `[name, time, value]` into the original `Obj` and turns the sorted objects back into lists.
+## 제한 사항
+
+- `objects`의 길이는 0 이상 100,000 이하입니다.
+- `name`은 영문 대소문자와 숫자로만 이루어진 문자열이며, 길이는 1 이상 10 이하입니다. 같은 `name`이 여러 번 나올 수 있습니다.
+- `time`과 `value`는 -1,000,000,000 이상 1,000,000,000 이하인 정수입니다.
+- `sort_type`은 `"SORT_BY_NAME"`, `"SORT_BY_TIME"`, `"SORT_BY_VALUE"` 중 하나입니다.
+
+객체가 100,000개이므로 O(n²) 정렬은 시간 안에 끝나지 않습니다.
+
+## 입출력 예
+
+세 예 모두 `objects`는 같습니다.
+
+```
+objects = [["A", 5, 253], ["C", 15, 153], ["E", 3, 53], ["Z", 50, 273], ["B", 8, 163]]
+```
+
+| sort_type | return |
+|---|---|
+| `"SORT_BY_NAME"` | `[["A", 5, 253], ["B", 8, 163], ["C", 15, 153], ["E", 3, 53], ["Z", 50, 273]]` |
+| `"SORT_BY_TIME"` | `[["E", 3, 53], ["A", 5, 253], ["B", 8, 163], ["C", 15, 153], ["Z", 50, 273]]` |
+| `"SORT_BY_VALUE"` | `[["E", 3, 53], ["C", 15, 153], ["B", 8, 163], ["A", 5, 253], ["Z", 50, 273]]` |
+
+## 입출력 예 설명
+
+1. `name`으로 정렬하면 A, B, C, E, Z 순서입니다.
+2. `time`으로 정렬하면 3(E), 5(A), 8(B), 15(C), 50(Z) 순서입니다.
+3. `value`로 정렬하면 53(E), 153(C), 163(B), 253(A), 273(Z) 순서입니다.
+
+원본은 `time`을 `datetime.now()`에 초 단위 오프셋을 더해 만들었습니다. 결과가 실행할 때마다 같도록 테스트 케이스에서는 그 오프셋(정수)을 `time`으로 씁니다.

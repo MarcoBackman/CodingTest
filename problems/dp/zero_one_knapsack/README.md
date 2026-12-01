@@ -1,18 +1,72 @@
-# 0/1 Knapsack
+# 0/1 배낭 문제
 
-- Type: `dp`
-- Origin: `python/knapsacks.py`, question 2
+- 유형: `dp`, 동적 계획법 (DP)
+- 난이도: Level 3
+- 언어: Python
+- 권장 풀이 시간: 45분
+- 시간 제한: 케이스당 6초
+- 채점: 공개 테스트 케이스 3개, 숨김 테스트 케이스 59개
+- 출처: 배낭 문제 모음 문제 2 (0/1 Knapsack)
+- 원본: `python/knapsacks.py` 문제 2
+- 참고: https://en.wikipedia.org/wiki/Knapsack_problem
 
-Item `i` has value `values[i]` and weight `weights[i]`. Each item is taken whole or not at all. Return the maximum value that fits in a knapsack of the given `capacity`.
+## 문제 설명
 
-## Signature
+물건 n개와 배낭 하나가 있습니다. i번째 물건(0부터 셉니다)의 가치는 `values[i]`, 무게는 `weights[i]`입니다. 배낭에는 무게 합이 `capacity` **이하**가 되도록만 물건을 담을 수 있습니다.
+
+- 각 물건은 **통째로 담거나 담지 않습니다**. 쪼갤 수 없고, 같은 물건을 두 번 담을 수도 없습니다.
+- 배낭을 꼭 가득 채울 필요는 없습니다.
+- 아무것도 담지 않아도 됩니다. 이때 가치는 0입니다.
+
+배낭에 담은 물건들의 **가치 합의 최댓값**을 return 하도록 `solution` 함수를 완성하세요.
+
+### 세 가지 배낭 문제
+
+이 저장소에는 배낭 문제가 세 가지 있습니다. 이 문제는 그중 0/1 배낭입니다.
+
+| 문제 | 한 물건을 담는 횟수 | 쪼개기 | 풀이 |
+|---|---|---|---|
+| [분할 가능 배낭](../../greedy/fractional_knapsack/README.md) | 0 또는 1번 | 가능 | 그리디 |
+| **0/1 배낭 (이 문제)** | 0 또는 1번 | 불가능 | DP |
+| [무한 배낭](../unbounded_knapsack/README.md) | 0번 이상 몇 번이든 | 불가능 | DP |
+
+무게당 가치가 큰 물건부터 담는 그리디는 분할 가능 배낭에서만 최적입니다. 이 문제에서는 입출력 예 1처럼 틀린 답을 냅니다.
+
+## 함수
 
 ```python
 def solution(values: list[int], weights: list[int], capacity: int) -> int
 ```
 
-## Notes
+- return: 가치 합의 최댓값인 정수입니다.
 
-Visible case: taking the 20 kg and 30 kg items is better than the greedy choice.
+## 제한 사항
 
-The answer the original file carried is kept in the comment block at the end of the attempt file.
+- `values`와 `weights`의 길이는 같으며, 1 이상 100 이하입니다.
+- `values`의 원소는 0 이상 1,000,000 이하인 정수입니다.
+- `weights`의 원소는 1 이상 10,000 이하인 정수입니다. `capacity`보다 무거운 물건도 있을 수 있습니다.
+- `capacity`는 0 이상 10,000 이하인 정수입니다.
+
+물건이 100개이면 담는 방법이 2^100가지이므로, 모든 조합을 확인해서는 시간 안에 풀 수 없습니다.
+
+## 입출력 예
+
+| values | weights | capacity | return |
+|---|---|---|---|
+| `[60, 100, 120]` | `[10, 20, 30]` | `50` | `220` |
+| `[10, 40, 30, 50]` | `[5, 4, 6, 3]` | `10` | `90` |
+| `[5]` | `[3]` | `2` | `0` |
+
+## 입출력 예 설명
+
+1. 물건은 세 개입니다.
+
+   | 물건 | 가치 | 무게 | 무게당 가치 |
+   |---|---|---|---|
+   | 0 | 60 | 10 | 6 |
+   | 1 | 100 | 20 | 5 |
+   | 2 | 120 | 30 | 4 |
+
+   무게당 가치가 큰 순서로 담으면 물건 0과 1(무게 30, 가치 160)을 담은 뒤 남은 20으로는 물건 2를 담을 수 없어 160입니다. 물건 1과 2를 담으면 무게 50, 가치 **220**으로 이것이 최대입니다. 세 개를 모두 담으면 무게 60으로 50을 넘습니다.
+2. 무게 4인 물건 1(가치 40)과 무게 3인 물건 3(가치 50)을 담으면 무게 7, 가치 90입니다. 남은 무게 3에는 더 담을 물건이 없습니다. 물건 2와 3(무게 9, 가치 80), 물건 1과 2(무게 10, 가치 70) 등 다른 조합은 모두 90보다 작습니다.
+3. 유일한 물건의 무게 3이 `capacity` 2보다 커서 아무것도 담을 수 없습니다. 답은 0입니다.

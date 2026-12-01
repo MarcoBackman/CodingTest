@@ -1,16 +1,60 @@
-# Value Frequencies
+# 값별 등장 횟수
 
-- Type: `hashing`
-- Origin: `Day1_1.java`
+- 유형: `hashing`, 해시
+- 난이도: Level 1
+- 언어: Java
+- 권장 풀이 시간: 20분
+- 시간 제한: 케이스당 2초 (Java)
+- 채점: 공개 테스트 케이스 3개, 숨김 테스트 케이스 65개
+- 원본: `Day1_1.java`. 원본 파일에는 출처가 없어서, 원래 코드가 하는 일을 바탕으로 문제를 정리했습니다.
 
-Count how many times each value occurs in the list. Return one `[value, count]` pair per distinct value, ordered by value from largest to smallest. An empty list gives an empty result.
+## 문제 설명
 
-## Signature
+정수 리스트 `array`가 주어집니다.
+
+`array`에 나오는 **서로 다른 값마다** `[값, 등장 횟수]` 쌍을 하나씩 만들고, 이 쌍들을 **값이 큰 것부터 작은 순서**로 담은 리스트를 return 하도록 `solution` 함수를 완성하세요.
+
+- 각 쌍은 원소가 2개인 리스트 `[value, count]`입니다. `count`는 `array`에 `value`가 나오는 횟수이며 1 이상입니다.
+- 정렬 기준은 값(`value`)이며 등장 횟수가 아닙니다. 값은 숫자로 비교합니다 (음수는 0보다 작습니다).
+- `array`가 비어 있으면 빈 리스트 `[]`를 return 합니다.
+
+```
+array = [2, 2, 5, 5, 4, 4, 6, 6, 6]
+
+값    등장 횟수
+ 6      3        →  [6, 3]
+ 5      2        →  [5, 2]
+ 4      2        →  [4, 2]
+ 2      2        →  [2, 2]
+
+return  [[6, 3], [5, 2], [4, 2], [2, 2]]
+```
+
+## 함수
 
 ```java
 static List<List<Integer>> solution(List<Integer> array)
 ```
 
-## Notes
+- return: `[값, 등장 횟수]` 쌍의 리스트. 값의 내림차순이며 같은 값은 한 번만 나옵니다.
 
-The original file names no source. The task above is described from what the original code does.
+## 제한 사항
+
+- `array`의 길이는 0 이상 200,000 이하입니다.
+- `array`의 원소는 -1,000,000,000 이상 1,000,000,000 이하인 정수입니다.
+
+서로 다른 값이 수천 개, 원소가 200,000개인 입력이 있으므로, 서로 다른 값마다 리스트 전체를 다시 세는 풀이는 시간 안에 끝나지 않습니다.
+
+## 입출력 예
+
+| array | return |
+|---|---|
+| `[]` | `[]` |
+| `[2, 2, 5, 5, 4, 4, 6, 6, 6]` | `[[6, 3], [5, 2], [4, 2], [2, 2]]` |
+| `[5, 5, 5, 1, 1, 1, 2, 3, 6]` | `[[6, 1], [5, 3], [3, 1], [2, 1], [1, 3]]` |
+
+## 입출력 예 설명
+
+1. 빈 리스트에는 값이 없으므로 빈 리스트를 return 합니다.
+2. 위의 표와 같습니다. 6이 3번, 5·4·2가 2번씩 나옵니다.
+3. 5와 1이 3번씩, 6·3·2가 1번씩 나옵니다. 등장 횟수가 아니라 값의 내림차순이므로 6, 5, 3, 2, 1 순서입니다.

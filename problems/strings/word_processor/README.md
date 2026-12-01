@@ -1,13 +1,69 @@
-# Word Processor
+# 워드 프로세서
 
-- Type: `strings`
-- Source: https://edabit.com/challenge/tJNLCKPzNg3e9Whdt
-- Origin: `Day4_1.java`
+- 유형: `strings`, 문자열
+- 난이도: Level 1
+- 언어: Java
+- 권장 풀이 시간: 20분
+- 시간 제한: 케이스당 2초
+- 채점: 공개 테스트 케이스 3개, 숨김 테스트 케이스 90개
+- 출처: https://edabit.com/challenge/tJNLCKPzNg3e9Whdt (표현과 조건은 이 저장소에 맞게 바꾸었습니다)
+- 원본 문제: USACO 2020 January Bronze, Word Processor (http://www.usaco.org/index.php?page=viewproblem2&cpid=987)
+- 원본: `Day4_1.java`
 
-The essay `e` has `n` words separated by single spaces. Write it out so that no line holds more than `k` characters, not counting spaces. Add each word to the current line while it still fits, otherwise start a new line. Separate the words of a line with one space and the lines with `\n`.
+## 문제 설명
 
-## Signature
+단어 `n`개로 이루어진 글 `e`가 주어집니다. `e`의 단어는 영어 알파벳 대문자와 소문자로만 이루어져 있고, 이웃한 두 단어 사이에는 공백이 정확히 하나 있습니다. `e`의 맨 앞과 맨 뒤에는 공백이 없습니다.
+
+이 글을 여러 줄로 나누어 씁니다. 한 줄의 **글자 수**는 그 줄에 있는 단어 길이의 합이며, **공백은 세지 않습니다**. 단어는 다음 규칙대로 하나씩 차례로 배치합니다.
+
+1. 첫 단어는 첫 줄에 씁니다.
+2. 다음 단어를 현재 줄에 붙였을 때 그 줄의 글자 수가 `k` 이하이면 현재 줄에 붙입니다.
+3. 그렇지 않으면 새 줄을 시작하고 그 단어를 새 줄의 첫 단어로 씁니다.
+
+단어를 자르거나 순서를 바꾸지 않습니다. 모든 단어의 길이는 `k` 이하이므로 어떤 단어도 혼자서는 한 줄에 들어갑니다.
+
+결과는 하나의 문자열로 return 합니다. 같은 줄의 단어는 공백 하나로, 줄과 줄은 줄바꿈 문자 `\n` 하나로 구분합니다. 줄의 앞뒤에 공백을 두지 않으며, 결과의 맨 끝에는 줄바꿈 문자를 붙이지 않습니다.
+
+이렇게 동작하도록 `solution` 함수를 완성하세요.
+
+## 함수
 
 ```java
-static String solution(int n, int k, String e)
+public static String solution(int n, int k, String e)
 ```
+
+## 제한 사항
+
+- `n`은 1 이상 100,000 이하인 정수이며, `e`에 들어 있는 단어의 수와 같습니다.
+- 각 단어의 길이는 1 이상 15 이하이고, 영어 알파벳 대문자와 소문자로만 이루어져 있습니다.
+- `k`는 가장 긴 단어의 길이 이상 2,000,000 이하인 정수입니다.
+
+## 입출력 예
+
+| n | k | e | return |
+|---|---|---|---|
+| `10` | `7` | `"hello my name is Bessie and this is my essay"` | `"hello my\nname is\nBessie\nand this\nis my\nessay"` |
+| `5` | `100` | `"one two three four five"` | `"one two three four five"` |
+| `4` | `4` | `"a bb ccc dddd"` | `"a bb\nccc\ndddd"` |
+
+## 입출력 예 설명
+
+1. 한 줄에 공백을 빼고 7글자까지 쓸 수 있습니다.
+
+   | 단어 | 길이 | 현재 줄에 붙이면 | 결정 | 줄 |
+   |---|---|---|---|---|
+   | hello | 5 | 5 | 첫 단어 | 1 |
+   | my | 2 | 7 ≤ 7 | 붙임 | 1 |
+   | name | 4 | 11 > 7 | 새 줄 | 2 |
+   | is | 2 | 6 ≤ 7 | 붙임 | 2 |
+   | Bessie | 6 | 8 > 7 | 새 줄 | 3 |
+   | and | 3 | 9 > 7 | 새 줄 | 4 |
+   | this | 4 | 7 ≤ 7 | 붙임 | 4 |
+   | is | 2 | 9 > 7 | 새 줄 | 5 |
+   | my | 2 | 4 ≤ 7 | 붙임 | 5 |
+   | essay | 5 | 9 > 7 | 새 줄 | 6 |
+
+   줄은 `hello my`, `name is`, `Bessie`, `and this`, `is my`, `essay`이고, 이를 `\n`으로 이어 붙입니다. 첫 줄 `hello my`는 공백까지 8칸이지만 공백은 세지 않으므로 7글자입니다.
+
+2. 모든 단어의 길이 합은 19로 `k = 100` 이하이므로 한 줄에 모두 들어갑니다.
+3. `a`(1)와 `bb`(2)를 합하면 3글자로 한 줄에 들어갑니다. `ccc`를 붙이면 6글자로 4를 넘으므로 새 줄을 시작합니다. `ccc`에 `dddd`를 붙이면 7글자이므로 `dddd`도 새 줄에 씁니다.

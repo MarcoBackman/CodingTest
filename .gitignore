@@ -1,2 +1,6 @@
 out/
 __pycache__/
+
+# Personal problem, kept out of the repository
+problems/mixed/fill_the_gaps/
+python/mixed/fill_the_gaps/

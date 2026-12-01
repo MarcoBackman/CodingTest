@@ -1,17 +1,59 @@
-# Extend Vowels
+# 모음 늘이기
 
-- Type: `strings`
-- Source: https://edabit.com/challenge/EFFCkmQcYTFkt3FxC
-- Origin: `Day2_3.java`
+- 유형: `strings`, 문자열
+- 난이도: Level 1
+- 언어: Java
+- 권장 풀이 시간: 20분
+- 시간 제한: 케이스당 2초
+- 채점: 공개 테스트 케이스 3개, 숨김 테스트 케이스 90개
+- 출처: https://edabit.com/challenge/EFFCkmQcYTFkt3FxC (표현과 조건은 이 저장소에 맞게 바꾸었습니다)
+- 원본: `Day2_3.java`
 
-Repeat every vowel of the word `n` more times, keeping its case. Return `"invalid"` when `n` is negative.
+## 문제 설명
 
-## Signature
+영어 알파벳으로만 이루어진 문자열 `w`와 정수 `n`이 주어집니다.
+
+이 문제에서 모음은 `a`, `e`, `i`, `o`, `u`와 그 대문자 `A`, `E`, `I`, `O`, `U`, 모두 10개의 문자입니다. `y`와 `Y`는 모음이 아닙니다.
+
+- `n`이 음수이면 문자열 `"invalid"`를 return 합니다.
+- `n`이 0 이상이면, `w`의 각 모음 바로 뒤에 같은 문자를 `n`개 더 붙인 문자열을 return 합니다. 즉 모음 하나는 같은 문자 `n + 1`개가 됩니다. 대소문자는 원래 문자 그대로 유지합니다(`E`는 `E`로, `e`는 `e`로 늘어납니다). 모음이 아닌 문자는 그대로 둡니다. 따라서 `n`이 0이면 `w`를 그대로 return 합니다.
+
+이렇게 동작하도록 `solution` 함수를 완성하세요.
+
+## 함수
 
 ```java
-static String solution(String w, int n)
+public static String solution(String w, int n)
 ```
 
-## Notes
+## 제한 사항
 
-The author noted in the attempt file that the source statement rejects `n = 0` although its tests accept it.
+- `w`의 길이는 0 이상 100,000 이하입니다.
+- `w`는 영어 알파벳 대문자와 소문자로만 이루어져 있습니다. 공백이나 다른 문자는 없습니다.
+- `n`은 -1,000 이상 1,000 이하인 정수입니다.
+- `n`이 0 이상일 때, return 하는 문자열의 길이는 1,000,000 이하입니다.
+
+## 입출력 예
+
+| w | n | return |
+|---|---|---|
+| `"Xavier"` | `6` | `"Xaaaaaaaviiiiiiieeeeeeer"` |
+| `"Edabit"` | `3` | `"EEEEdaaaabiiiit"` |
+| `"Hello"` | `-1` | `"invalid"` |
+
+## 입출력 예 설명
+
+1. 모음 `a`, `i`, `e`가 각각 6개씩 더 붙어 7개가 됩니다.
+
+   | 문자 | X | a | v | i | e | r |
+   |---|---|---|---|---|---|---|
+   | 모음인가 | 아니오 | 예 | 아니오 | 예 | 예 | 아니오 |
+   | 결과 | `X` | `aaaaaaa` | `v` | `iiiiiii` | `eeeeeee` | `r` |
+
+2. 대문자 `E`도 모음이며 대문자 그대로 4개가 됩니다. `a`와 `i`도 4개가 됩니다.
+
+   | 문자 | E | d | a | b | i | t |
+   |---|---|---|---|---|---|---|
+   | 결과 | `EEEE` | `d` | `aaaa` | `b` | `iiii` | `t` |
+
+3. `n`이 음수이므로 `"invalid"`입니다.

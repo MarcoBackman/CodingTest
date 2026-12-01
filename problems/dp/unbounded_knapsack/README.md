@@ -1,18 +1,67 @@
-# Unbounded Knapsack
+# 무한 배낭 문제
 
-- Type: `dp`
-- Origin: `python/knapsacks.py`, question 3
+- 유형: `dp`, 동적 계획법 (DP)
+- 난이도: Level 3
+- 언어: Python
+- 권장 풀이 시간: 45분
+- 시간 제한: 케이스당 6초
+- 채점: 공개 테스트 케이스 3개, 숨김 테스트 케이스 59개
+- 출처: 배낭 문제 모음 문제 3 (Unbounded Knapsack)
+- 원본: `python/knapsacks.py` 문제 3
+- 참고: https://en.wikipedia.org/wiki/Knapsack_problem
 
-Item `i` has value `values[i]` and weight `weights[i]`. Each item may be taken any number of times. Return the maximum value that fits in a knapsack of the given `capacity`.
+## 문제 설명
 
-## Signature
+물건 종류 n개와 배낭 하나가 있습니다. i번째 종류(0부터 셉니다)의 물건 하나는 가치가 `values[i]`, 무게가 `weights[i]`입니다. 배낭에는 무게 합이 `capacity` **이하**가 되도록만 물건을 담을 수 있습니다.
+
+- 각 종류의 물건은 **개수 제한 없이** 몇 개든 담을 수 있습니다. 0개도 됩니다.
+- 물건은 쪼갤 수 없습니다.
+- 배낭을 꼭 가득 채울 필요는 없습니다. 아무것도 담지 않으면 가치는 0입니다.
+
+배낭에 담은 물건들의 **가치 합의 최댓값**을 return 하도록 `solution` 함수를 완성하세요.
+
+### 세 가지 배낭 문제
+
+이 저장소에는 배낭 문제가 세 가지 있습니다. 이 문제는 그중 무한 배낭입니다.
+
+| 문제 | 한 물건을 담는 횟수 | 쪼개기 | 풀이 |
+|---|---|---|---|
+| [분할 가능 배낭](../../greedy/fractional_knapsack/README.md) | 0 또는 1번 | 가능 | 그리디 |
+| [0/1 배낭](../zero_one_knapsack/README.md) | 0 또는 1번 | 불가능 | DP |
+| **무한 배낭 (이 문제)** | 0번 이상 몇 번이든 | 불가능 | DP |
+
+무게당 가치가 가장 큰 물건을 최대한 많이 담는 그리디는 최적이 아닐 수 있습니다. 예를 들어 `values = [10, 7]`, `weights = [5, 4]`, `capacity = 8`이면 무게당 가치가 큰 첫 번째 물건(2.0)을 하나 담고 남은 3으로는 아무것도 못 담아 10이지만, 두 번째 물건 두 개를 담으면 14입니다.
+
+## 함수
 
 ```python
 def solution(values: list[int], weights: list[int], capacity: int) -> int
 ```
 
-## Notes
+- return: 가치 합의 최댓값인 정수입니다.
 
-The original file expected 90 for the visible case (two items of weight 4 and value 45). That is not the maximum: eight items of weight 1 and value 15 give 120, which is the value stored in `visible.output.jsonl`.
+## 제한 사항
 
-The answer the original file carried is kept in the comment block at the end of the attempt file.
+- `values`와 `weights`의 길이는 같으며, 1 이상 100 이하입니다.
+- `values`의 원소는 0 이상 1,000,000 이하인 정수입니다.
+- `weights`의 원소는 1 이상 10,000 이하인 정수입니다. `capacity`보다 무거운 물건도 있을 수 있습니다.
+- `capacity`는 0 이상 10,000 이하인 정수입니다.
+- 같은 가치와 무게를 가진 종류가 여러 번 나올 수 있습니다.
+
+답은 최대 1,000,000 × 10,000 = 10^10이 되어 32비트 정수 범위를 넘을 수 있습니다.
+
+## 입출력 예
+
+| values | weights | capacity | return |
+|---|---|---|---|
+| `[15, 30, 45, 65]` | `[1, 3, 4, 5]` | `8` | `120` |
+| `[10, 40, 50, 70]` | `[1, 3, 4, 5]` | `8` | `110` |
+| `[100, 1]` | `[7, 2]` | `6` | `3` |
+
+## 입출력 예 설명
+
+1. 무게 1, 가치 15인 물건은 무게당 가치가 15로 가장 큽니다. 이 물건 8개를 담으면 무게 8, 가치 **120**입니다. 다른 조합, 예를 들어 무게 4인 물건 두 개(가치 90)나 무게 5와 무게 3 하나씩(가치 95)은 120보다 작습니다.
+
+   > 원래 파일에는 기댓값이 90으로 적혀 있었지만 최댓값이 아니어서 120으로 고쳐 두었습니다.
+2. 무게 5(가치 70)와 무게 3(가치 40)을 하나씩 담으면 무게 8, 가치 **110**입니다. 무게 3 두 개와 무게 1 두 개(가치 100), 무게 4 두 개(가치 100) 등은 110보다 작습니다.
+3. 무게 7인 물건은 `capacity` 6보다 무거워 담을 수 없습니다. 무게 2, 가치 1인 물건을 3개 담으면 무게 6, 가치 **3**입니다.

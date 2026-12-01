@@ -1,17 +1,58 @@
-# Consecutive Numbers
+# 연속된 수로 재배열하기
 
-- Type: `arrays`
-- Source: https://edabit.com/challenge/Md6usCHQ7Xsj2fQi3
-- Origin: `Day3_1.java`
+- 유형: `arrays`, 배열
+- 난이도: Level 1
+- 언어: Java
+- 권장 풀이 시간: 20분
+- 시간 제한: 케이스당 2초 (Java)
+- 채점: 공개 테스트 케이스 3개, 숨김 테스트 케이스 75개
+- 출처: https://edabit.com/challenge/Md6usCHQ7Xsj2fQi3 (표현과 조건은 이 저장소에 맞게 바꾸었습니다)
+- 원본: `Day3_1.java`
 
-Return true when the elements of the array can be rearranged into consecutive numbers in which each number appears exactly once.
+## 문제 설명
 
-## Signature
+정수 배열 `arr`가 주어집니다.
+
+`arr`의 원소들을 순서를 바꿔 늘어놓았을 때 **1씩 커지는 연속된 정수**가 되게 할 수 있으면 `true`, 없으면 `false`를 return 하도록 `solution` 함수를 완성하세요. 모든 원소를 빠짐없이 한 번씩 써야 합니다.
+
+다시 말해, `arr`의 길이를 n이라 할 때 `arr`를 재배열해서 어떤 정수 a에 대해 `[a, a+1, a+2, ..., a+n-1]`을 만들 수 있으면 `true`입니다. 따라서
+
+- 같은 값이 두 번 이상 나오면 `false`입니다.
+- 중간에 빠진 정수가 있으면 `false`입니다.
+- 원소가 하나뿐이면 항상 `true`입니다.
+
+```
+[-3, -2, -1, 1, 0]   →  재배열  →  [-3, -2, -1, 0, 1]     연속 O  →  true
+[10, 12, 11, 14]     →  재배열  →  [10, 11, 12, _, 14]    13이 빠짐  →  false
+[3, 1, 1]            →  재배열  →  [1, 1, 3]              1이 두 번, 2가 빠짐  →  false
+```
+
+## 함수
 
 ```java
 static boolean solution(int[] arr)
 ```
 
-## Notes
+- return: 연속된 정수로 재배열할 수 있으면 `true`, 아니면 `false`.
 
-The author recorded in the attempt file that the source website answered `false` for the visible case `[-3, -2, -1, 1, 0]`. By the task as written here the answer is `true`, and `true` is the value stored in `visible.output.jsonl`. What the website really expects was not verified.
+## 제한 사항
+
+- `arr`의 길이는 1 이상 200,000 이하입니다.
+- `arr`의 원소는 -1,000,000,000 이상 1,000,000,000 이하인 정수입니다.
+- 원소는 정렬되어 있지 않을 수 있고, 같은 값이 여러 번 나올 수 있습니다.
+
+길이가 200,000이므로 모든 쌍을 비교하는 O(n²) 풀이는 시간 안에 끝나지 않습니다.
+
+## 입출력 예
+
+| arr | return |
+|---|---|
+| `[-3, -2, -1, 1, 0]` | `true` |
+| `[10, 12, 11, 14]` | `false` |
+| `[3, 1, 1]` | `false` |
+
+## 입출력 예 설명
+
+1. 원소를 작은 순서로 놓으면 -3, -2, -1, 0, 1이고, 이웃한 두 수의 차가 모두 1입니다. 음수와 0이 섞여 있어도 상관없습니다.
+2. 10부터 14까지 5개의 정수가 필요하지만 원소는 4개이고 13이 없습니다.
+3. 가장 작은 값 1과 가장 큰 값 3 사이에는 정수가 3개(1, 2, 3)이고 원소도 3개입니다. 하지만 1이 두 번 나오고 2가 없으므로 연속된 수를 만들 수 없습니다. 최댓값과 최솟값의 차만 확인해서는 안 됩니다.

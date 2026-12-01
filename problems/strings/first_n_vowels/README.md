@@ -1,13 +1,52 @@
-# First N Vowels
+# 앞에서부터 모음 n개
 
-- Type: `strings`
-- Source: https://edabit.com/challenge/ev5oH5FSzb9oF6skT
-- Origin: `Day2_2.java`
+- 유형: `strings`, 문자열
+- 난이도: Level 1
+- 언어: Java
+- 권장 풀이 시간: 20분
+- 시간 제한: 케이스당 2초
+- 채점: 공개 테스트 케이스 3개, 숨김 테스트 케이스 95개
+- 출처: https://edabit.com/challenge/ev5oH5FSzb9oF6skT (표현과 조건은 이 저장소에 맞게 바꾸었습니다)
+- 원본: `Day2_2.java`
 
-Return the first `n` vowels of the string, in the order they appear. Return `"invalid"` when the string has fewer than `n` vowels.
+## 문제 설명
 
-## Signature
+문자열 `str`과 정수 `n`이 주어집니다. `str`은 공백을 포함한 출력 가능한 ASCII 문자(코드 32~126)로 이루어져 있습니다.
+
+이 문제에서 모음은 `a`, `e`, `i`, `o`, `u`와 그 대문자 `A`, `E`, `I`, `O`, `U`, 모두 10개의 문자입니다. `y`와 `Y`는 모음이 아니며, 공백·숫자·기호도 모음이 아닙니다.
+
+`str`을 앞에서부터 읽으면서 나오는 모음 중 처음 `n`개를, 나온 순서대로 원래 대소문자 그대로 이어 붙인 문자열을 return 하도록 `solution` 함수를 완성하세요.
+
+- `str`에 들어 있는 모음이 `n`개보다 적으면 문자열 `"invalid"`를 return 합니다.
+- `n`이 0이면 빈 문자열 `""`을 return 합니다.
+
+## 함수
 
 ```java
-static String solution(String str, int n)
+public static String solution(String str, int n)
 ```
+
+## 제한 사항
+
+- `str`의 길이는 0 이상 1,000,000 이하입니다.
+- `str`은 출력 가능한 ASCII 문자(코드 32~126)로만 이루어져 있습니다.
+- `n`은 0 이상 1,000,000 이하인 정수입니다.
+
+## 입출력 예
+
+| str | n | return |
+|---|---|---|
+| `"sharpening skills"` | `3` | `"aei"` |
+| `"major league"` | `5` | `"aoeau"` |
+| `"hostess"` | `5` | `"invalid"` |
+
+## 입출력 예 설명
+
+1. 모음은 앞에서부터 `a`, `e`, `i`, `i` 순서로 나옵니다. 처음 3개는 `a`, `e`, `i`입니다.
+
+   | 순서 | 1 | 2 | 3 | 4 |
+   |---|---|---|---|---|
+   | 모음 | a (sh**a**rpening) | e (sharp**e**ning) | i (sharpen**i**ng) | i (sk**i**lls) |
+
+2. `major league`의 모음은 `a`, `o`, `e`, `a`, `u`, `e`로 6개입니다. 처음 5개는 `a`, `o`, `e`, `a`, `u`입니다. 공백은 건너뜁니다.
+3. `hostess`의 모음은 `o`, `e` 2개뿐이므로 5개를 고를 수 없어 `"invalid"`입니다.

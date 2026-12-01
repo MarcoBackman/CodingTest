@@ -1,13 +1,59 @@
-# Median of Two Sorted Arrays
+# 두 정렬 배열의 중앙값
 
-- Type: `binary_search`
-- Source: https://leetcode.com/problems/median-of-two-sorted-arrays/
-- Origin: `Day5_2.java`, which held only an empty class
+- 유형: `binary_search`, 이분 탐색
+- 난이도: Level 4
+- 언어: Java
+- 권장 풀이 시간: 60분
+- 시간 제한: 케이스당 2초 (Java)
+- 채점: 공개 테스트 케이스 3개, 숨김 테스트 케이스 80개
+- 출처: https://leetcode.com/problems/median-of-two-sorted-arrays/ (LeetCode Hard. 표현과 조건은 이 저장소에 맞게 바꾸었습니다)
+- 원본: `Day5_2.java` (빈 클래스만 있던 파일)
 
-Both arrays are sorted in ascending order. Return the median of all their elements taken together. The target running time is O(log (m + n)).
+## 문제 설명
 
-## Signature
+오름차순(같은 값이 이어질 수 있는 비내림차순)으로 정렬된 정수 배열 `nums1`과 `nums2`가 주어집니다.
+
+두 배열의 원소를 **모두 합친** 수들의 중앙값을 return 하도록 `solution` 함수를 완성하세요.
+
+합친 원소를 작은 순서로 늘어놓은 것을 c₀ ≤ c₁ ≤ … ≤ c₍ₜ₋₁₎ (t = 두 배열 길이의 합)이라 할 때,
+
+- t가 홀수이면 중앙값은 가운데 원소 c₍ₜ/₂₎ 입니다 (t/2는 내림).
+- t가 짝수이면 중앙값은 가운데 두 원소의 평균 (c₍ₜ/₂₋₁₎ + c₍ₜ/₂₎) / 2 이며, 소수일 수 있습니다 (예: 2.5).
+
+```
+nums1 = [1, 2]       합치면  [1, 2, 3, 4]   t = 4 (짝수)
+nums2 = [3, 4]                   ↑  ↑
+                                 2  3    →  (2 + 3) / 2 = 2.5
+```
+
+목표 시간 복잡도는 **O(log(min(m, n)))** 입니다 (m, n은 두 배열의 길이). 두 배열을 합쳐서 정렬하거나 병합하는 O(m + n) 풀이도 이 저장소의 시간 제한은 통과합니다. 입력을 읽는 데 이미 O(m + n)이 걸리기 때문에 채점으로는 두 풀이를 구분할 수 없습니다. 연습의 목적은 이분 탐색 풀이이니, 병합 없이 풀어 보세요.
+
+## 함수
 
 ```java
 static double solution(int[] nums1, int[] nums2)
 ```
+
+- return: 중앙값. 채점은 1e-6 오차까지 같은 값으로 봅니다.
+
+## 제한 사항
+
+- `nums1`과 `nums2`의 길이는 각각 0 이상 1,000,000 이하이고, 두 길이의 합은 1 이상입니다. 둘 중 하나는 빈 배열일 수 있습니다.
+- 원소는 -2,147,483,648 이상 2,147,483,647 이하인 정수입니다 (Java `int` 전체 범위).
+- 각 배열은 비내림차순으로 정렬되어 있습니다. 두 배열 사이에, 또는 한 배열 안에 같은 값이 있을 수 있습니다.
+
+원소가 `int` 범위 끝까지 갈 수 있으므로, 가운데 두 원소를 `int`로 더하면 넘칠 수 있습니다.
+
+## 입출력 예
+
+| nums1 | nums2 | return |
+|---|---|---|
+| `[1, 3]` | `[2]` | `2.0` |
+| `[1, 2]` | `[3, 4]` | `2.5` |
+| `[]` | `[-4, 7]` | `1.5` |
+
+## 입출력 예 설명
+
+1. 합치면 `[1, 2, 3]`이고 원소가 3개(홀수)이므로 가운데 원소 2가 중앙값입니다.
+2. 합치면 `[1, 2, 3, 4]`이고 원소가 4개(짝수)이므로 가운데 두 원소 2와 3의 평균 2.5가 중앙값입니다.
+3. `nums1`이 비어 있으므로 `nums2`만 봅니다. -4와 7의 평균은 1.5입니다.

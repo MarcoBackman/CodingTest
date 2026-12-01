@@ -1,16 +1,59 @@
-# Same First and Last Character
+# 처음과 끝이 같은 문자열
 
-- Type: `regex`
-- Origin: `Day1_2.java`
+- 유형: `regex`, 정규 표현식
+- 난이도: Level 1
+- 언어: Java
+- 권장 풀이 시간: 20분
+- 시간 제한: 케이스당 2초 (Java)
+- 채점: 공개 테스트 케이스 3개, 숨김 테스트 케이스 83개
+- 원본: `Day1_2.java` (표준 입력에서 줄을 읽던 프로그램을 이 저장소 형식으로 옮겼습니다)
 
-Return true when the string starts and ends with the same character. A string of one character counts. Solve it with a single regular expression.
+## 문제 설명
 
-## Signature
+문자열 `s`가 주어집니다.
+
+`s`의 **첫 번째 문자와 마지막 문자가 같으면** `true`를, 아니면 `false`를 return 하도록 `solution` 함수를 완성하세요.
+
+자세한 규칙은 다음과 같습니다.
+
+- 길이가 1인 문자열은 첫 문자와 마지막 문자가 같은 한 글자이므로 `true`입니다.
+- 빈 문자열(길이 0)은 첫 문자가 없으므로 `false`입니다.
+- 대소문자를 구분합니다. `'a'`와 `'A'`는 서로 다른 문자입니다.
+- 공백 `' '`, 마침표 `.`, 별표 `*`, 역슬래시 `\` 같은 문자도 다른 문자와 똑같이 하나의 문자로 취급합니다.
+- 첫 문자와 마지막 문자만 비교합니다. 가운데에 어떤 문자가 있든 상관없습니다.
+
+| s | return | 이유 |
+|---|---|---|
+| `"aba"` | `true` | 첫 문자 `a`, 마지막 문자 `a` |
+| `"z"` | `true` | 한 글자 |
+| `""` | `false` | 빈 문자열 |
+| `"Aa"` | `false` | `A`와 `a`는 다른 문자 |
+| `"abcab"` | `false` | 첫 문자 `a`, 마지막 문자 `b` (가운데의 `a…a`는 상관없음) |
+| `" x "` | `true` | 첫 문자와 마지막 문자가 모두 공백 |
+
+정규 표현식 하나로 풀어 보는 것을 권장합니다. 이때 Java의 `String.matches`는 문자열 **전체**가 패턴과 일치해야 `true`라는 점에 유의하세요.
+
+## 함수
 
 ```java
-static boolean solution(String s)
+public static boolean solution(String s)
 ```
 
-## Notes
+## 제한 사항
 
-The original program read its lines from standard input and had no fixed cases. The three visible cases were added when the file was moved into this layout.
+- `s`의 길이는 0 이상 10,000 이하입니다.
+- `s`는 출력 가능한 ASCII 문자(코드 32인 공백부터 코드 126인 `~`까지)로만 이루어져 있습니다. 줄바꿈이나 탭은 들어 있지 않습니다.
+
+## 입출력 예
+
+| s | return |
+|---|---|
+| `"abca"` | `true` |
+| `"a"` | `true` |
+| `"abc"` | `false` |
+
+## 입출력 예 설명
+
+1. 첫 문자와 마지막 문자가 모두 `a`입니다.
+2. 길이가 1이므로 첫 문자와 마지막 문자가 같은 `a`입니다.
+3. 첫 문자는 `a`, 마지막 문자는 `c`로 서로 다릅니다.

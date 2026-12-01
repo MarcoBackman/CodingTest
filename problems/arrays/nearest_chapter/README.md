@@ -1,17 +1,58 @@
-# Nearest Chapter
+# 가장 가까운 챕터
 
-- Type: `arrays`
-- Source: https://edabit.com/challenge/WtxvjezcFYGQo2v48
-- Origin: `Day3_2.java`
+- 유형: `arrays`, 배열
+- 난이도: Level 1
+- 언어: Java
+- 권장 풀이 시간: 20분
+- 시간 제한: 케이스당 2초 (Java)
+- 채점: 공개 테스트 케이스 3개, 숨김 테스트 케이스 70개
+- 출처: https://edabit.com/challenge/WtxvjezcFYGQo2v48 (표현과 조건은 이 저장소에 맞게 바꾸었습니다)
+- 원본: `Day3_2.java`. 원래 문제는 `Chapter` 객체를 받지만, 여기서는 JSON으로 케이스를 쓸 수 있도록 제목과 시작 페이지를 두 배열로 나누어 받습니다.
 
-`names[i]` is the title of a chapter and `pages[i]` is the page it starts on. Return the title of the chapter nearest to `page`. When two chapters are equally near, return the one with the higher page number.
+## 문제 설명
 
-## Signature
+책 한 권에 챕터가 n개 있습니다. `names[i]`는 i번째 챕터의 제목이고, `pages[i]`는 그 챕터가 시작하는 페이지 번호입니다. 그리고 지금 펼쳐 둔 페이지 번호 `page`가 주어집니다.
+
+시작 페이지가 `page`와 **가장 가까운** 챕터의 제목을 return 하도록 `solution` 함수를 완성하세요.
+
+- 가깝다는 것은 `|pages[i] - page|`(두 페이지 번호의 차의 절댓값)가 작다는 뜻입니다. `page`보다 앞에 있는 챕터와 뒤에 있는 챕터를 똑같이 취급합니다.
+- 거리가 가장 작은 챕터가 둘이면(`page` 앞과 뒤에 하나씩 같은 거리로 있는 경우), **시작 페이지가 더 큰** 챕터를 고릅니다.
+- `pages`는 정렬되어 있지 않을 수 있습니다. 배열에 놓인 순서는 답과 관계가 없습니다.
+- 서로 다른 챕터의 시작 페이지는 항상 다르므로, 위 규칙으로 답이 되는 챕터는 정확히 하나입니다. 제목은 겹칠 수 있으며, 고른 챕터의 제목을 그대로 return 합니다.
+
+```
+page = 50
+
+   46                50                54
+   |------ 4 -------|------- 4 -------|
+Chapter Four                    Chapter Five    →  거리가 같으므로 페이지가 큰 "Chapter Five"
+```
+
+## 함수
 
 ```java
 static String solution(String[] names, int[] pages, int page)
 ```
 
-## Notes
+- return: 가장 가까운 챕터의 제목 `names[i]`.
 
-The source passes `Chapter` objects. Here the chapters arrive as two parallel arrays so that a case can be written as plain JSON. The first lines of `solution` rebuild the `Chapter` array the original code works on.
+## 제한 사항
+
+- `names`와 `pages`의 길이는 같고, 1 이상 100,000 이하입니다.
+- `names`의 원소는 영어 대소문자, 숫자, 공백으로 이루어진 길이 1 이상 30 이하의 문자열입니다. 같은 제목이 여러 번 나올 수 있습니다.
+- `pages`의 원소는 1 이상 1,000,000,000 이하인 정수이고, 모두 서로 다릅니다.
+- `page`는 1 이상 1,000,000,000 이하인 정수입니다. `pages`에 있는 값과 같을 수도 있습니다.
+
+## 입출력 예
+
+| names | pages | page | return |
+|---|---|---|---|
+| `["Chapter Four", "Chapter Five"]` | `[46, 54]` | `50` | `"Chapter Five"` |
+| `["Intro", "Basics", "Advanced"]` | `[1, 15, 40]` | `20` | `"Basics"` |
+| `["Epilogue", "Prologue", "Middle"]` | `[300, 1, 150]` | `1000` | `"Epilogue"` |
+
+## 입출력 예 설명
+
+1. 46쪽과 54쪽 모두 50쪽에서 4만큼 떨어져 있습니다. 거리가 같으면 시작 페이지가 큰 챕터를 고르므로 `"Chapter Five"`입니다.
+2. 각 챕터까지의 거리는 Intro 19, Basics 5, Advanced 20입니다. 가장 가까운 것은 `"Basics"`입니다.
+3. 페이지가 정렬되어 있지 않습니다. 1000쪽은 모든 챕터보다 뒤에 있고, 거리는 Epilogue 700, Prologue 999, Middle 850이므로 `"Epilogue"`입니다.
