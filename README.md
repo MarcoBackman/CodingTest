@@ -110,6 +110,7 @@ For example `{"$join": {"$repeat": ["ab", 3]}}` is `"ababab"`.
 | [Level 2 mixed problems, technique not named](sets/level2_mixed_problems.md) | 2 | Python | 5 |
 | [Level 3 mixed problems, technique not named](sets/level3_mixed_problems.md) | 3 | Python | 5 |
 | [Level 2 and 3 mixed practice, types hidden](sets/practice_mixed_level2_3.md) | 2–3 | Python | 6 |
+| [DP, graphs and parametric search, from LeetCode (English)](sets/leetcode_dp_graphs_search_en.md) | 3–4 | Python | 10 |
 
 ## Practice exams
 
